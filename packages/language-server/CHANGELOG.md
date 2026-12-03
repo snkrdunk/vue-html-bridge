@@ -1,5 +1,12 @@
 # @vue-html-bridge/language-server
 
+## 0.1.8
+
+### Patch Changes
+
+- Updated dependencies [b838a17]
+  - @vue-html-bridge/adapter-markuplint@0.2.0
+
 ## 0.1.7
 
 ### Patch Changes
