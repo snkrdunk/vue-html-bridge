@@ -1,0 +1,38 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "timezone": "Asia/Tokyo",
+  "schedule": ["before 9am on monday"],
+  "minimumReleaseAge": "3 days",
+  "labels": ["dependencies"],
+  "dependencyDashboard": true,
+  "prConcurrentLimit": 5,
+  "packageRules": [
+    {
+      "description": "Manage peerDependencies intentionally; do not auto-bump them",
+      "matchDepTypes": ["peerDependencies"],
+      "enabled": false
+    },
+    {
+      "description": "Group non-major devDependency updates into a single PR",
+      "groupName": "devDependencies (non-major)",
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch"]
+    },
+    {
+      "description": "Group Markuplint packages together",
+      "groupName": "markuplint",
+      "matchPackageNames": ["markuplint", "/^@markuplint\\//"]
+    },
+    {
+      "description": "Group VS Code LSP packages together",
+      "groupName": "vscode-languageserver",
+      "matchPackageNames": ["/^vscode-/"]
+    },
+    {
+      "description": "Group GitHub Actions updates into a single PR",
+      "groupName": "github-actions",
+      "matchManagers": ["github-actions"]
+    }
+  ]
+}
