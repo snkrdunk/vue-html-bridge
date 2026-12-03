@@ -2,6 +2,11 @@
   "name": "@vue-html-bridge/adapter-markuplint",
   "version": "0.2.0",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/snkrdunk/vue-html-bridge.git",
+    "directory": "packages/adapter-markuplint"
+  },
   "description": "Markuplint adapter for @vue-html-bridge/validator-api.",
   "type": "module",
   "exports": {

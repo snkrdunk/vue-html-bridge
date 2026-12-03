@@ -2,6 +2,11 @@
   "name": "@vue-html-bridge/language-server",
   "version": "0.1.8",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/snkrdunk/vue-html-bridge.git",
+    "directory": "packages/language-server"
+  },
   "description": "LSP server that publishes vue-html-bridge diagnostics and hover.",
   "type": "module",
   "exports": {
