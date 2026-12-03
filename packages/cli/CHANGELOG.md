@@ -1,5 +1,12 @@
 # @vue-html-bridge/cli
 
+## 0.3.5
+
+### Patch Changes
+
+- Updated dependencies [b838a17]
+  - @vue-html-bridge/adapter-markuplint@0.2.0
+
 ## 0.3.4
 
 ### Patch Changes
