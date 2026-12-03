@@ -21,6 +21,7 @@ concurrency:
 permissions:
   contents: write
   pull-requests: write
+  id-token: write
 
 jobs:
   release:
@@ -42,12 +43,10 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-          # Templates .npmrc's registry + auth-token line; pnpm (not just
-          # npm) reads this file too, and @changesets/cli's pnpm-detected
-          # publish path (adapter-loader.md's pnpm-workspace.yaml, this
-          # repo's packageManager field) shells out to `pnpm publish`,
-          # which relies on it for the npm registry auth token.
-          registry-url: "https://registry.npmjs.org"
+
+      # npm Trusted Publishing (OIDC) requires npm >= 11.5.1 because
+      # `pnpm publish` delegates registry publishing to the `npm` CLI.
+      - run: npm install -g npm@latest
 
       - run: pnpm install --frozen-lockfile
 
@@ -63,14 +62,6 @@ jobs:
           version: pnpm changeset version
           publish: pnpm changeset publish
         env:
+          # Auth to npm is handled via GitHub Actions OIDC Trusted Publishing
+          # (`id-token: write` above); no NPM_TOKEN / NODE_AUTH_TOKEN is needed.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # changesets/action itself only looks for a literal `NPM_TOKEN` env
-          # var to decide whether to write an npm auth-token line at all
-          # (falling back to "assume already authenticated" otherwise, which
-          # is a silent no-op if nothing else configured one) — verified by
-          # reading its actual v1 bundle. Without this, publishing worked by
-          # accident via actions/setup-node's own templated .npmrc reading
-          # NODE_AUTH_TOKEN, which is kept too since it's what that .npmrc
-          # actually references; the two are redundant, not conflicting.
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

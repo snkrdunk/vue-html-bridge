@@ -2,6 +2,11 @@
   "name": "@vue-html-bridge/validator-api",
   "version": "0.1.0",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/snkrdunk/vue-html-bridge.git",
+    "directory": "packages/validator-api"
+  },
   "description": "The stable SPI that HTML validator adapters implement, and normalized diagnostic types.",
   "type": "module",
   "exports": {
